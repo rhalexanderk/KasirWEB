@@ -1,3 +1,13 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KasirAPP</title>
+
+    <!-- 🔥 INI LOGO TAB BROWSER -->
+    <link rel="icon" href="{{ asset('favicon.ico') }}">
+
+</head>
 <x-guest-layout>
     <!-- Session Status -->
     <x-auth-session-status class="mb-4" :status="session('status')" />

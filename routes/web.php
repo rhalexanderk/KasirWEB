@@ -13,20 +13,36 @@ require __DIR__.'/auth.php';
 
 /*
 |--------------------------------------------------------------------------
-| HOME
+| ROOT
+|--------------------------------------------------------------------------
+*/
+Route::get('/', function () {
+    return redirect()->route('dashboard');
+});
+
+/*
+|--------------------------------------------------------------------------
+| DASHBOARD
 |--------------------------------------------------------------------------
 */
 Route::get('/dashboard', [DashboardController::class, 'index'])
     ->middleware('auth')
     ->name('dashboard');
 
+/*
+|--------------------------------------------------------------------------
+| LOGOUT
+|--------------------------------------------------------------------------
+*/
 Route::post('/logout', function (Request $request) {
+
     Auth::logout();
 
     $request->session()->invalidate();
     $request->session()->regenerateToken();
 
     return redirect('/login');
+
 })->name('logout');
 
 /*
@@ -38,7 +54,7 @@ Route::middleware(['auth'])->group(function () {
 
     /*
     |--------------------------------------------------------------------------
-    | CASHIER (ADMIN + CASHIER)
+    | CASHIER
     |--------------------------------------------------------------------------
     */
     Route::controller(CashierController::class)
@@ -54,7 +70,7 @@ Route::middleware(['auth'])->group(function () {
 
     /*
     |--------------------------------------------------------------------------
-    | PRODUCTS (HANYA ADMIN)
+    | PRODUCTS
     |--------------------------------------------------------------------------
     */
     Route::resource('products', ProductController::class)
@@ -62,7 +78,7 @@ Route::middleware(['auth'])->group(function () {
 
     /*
     |--------------------------------------------------------------------------
-    | USER MANAGEMENT (HANYA ADMIN)
+    | USERS
     |--------------------------------------------------------------------------
     */
     Route::resource('users', UserController::class)

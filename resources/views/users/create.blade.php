@@ -15,12 +15,14 @@
 
             <div class="card-header bg-white">
 
+
                 <h4 class="mb-0">
 
                     <i class="bi bi-person-plus-fill"></i>
                     Tambah User
 
                 </h4>
+
 
             </div>
 
@@ -38,99 +40,185 @@
                     <!-- Nama -->
                     <div class="mb-3">
 
+
                         <label class="form-label">
-
                             Nama User
-
                         </label>
 
 
-                        <input 
+                        <input
                             type="text"
                             name="name"
-                            class="form-control"
+                            value="{{ old('name') }}"
+                            class="form-control @error('name') is-invalid @enderror"
                             placeholder="Masukkan nama user"
                             required>
 
 
-                    </div>
+                        @error('name')
+                            <div class="invalid-feedback">
+                                {{ $message }}
+                            </div>
+                        @enderror
 
+
+                    </div>
 
 
                     <!-- Email -->
                     <div class="mb-3">
 
+
                         <label class="form-label">
-
                             Email
-
                         </label>
 
 
-                        <input 
+                        <input
                             type="email"
                             name="email"
-                            class="form-control"
+                            value="{{ old('email') }}"
+                            class="form-control @error('email') is-invalid @enderror"
                             placeholder="Masukkan email"
                             required>
 
 
-                    </div>
+                        @error('email')
+                            <div class="invalid-feedback">
+                                {{ $message }}
+                            </div>
+                        @enderror
 
+
+                    </div>
 
 
                     <!-- Password -->
                     <div class="mb-3">
 
+
                         <label class="form-label">
-
                             Password
-
                         </label>
 
 
-                        <input 
-                            type="password"
-                            name="password"
-                            class="form-control"
-                            placeholder="Masukkan password"
-                            required>
+                        <div class="input-group">
+
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                class="form-control @error('password') is-invalid @enderror"
+                                placeholder="Masukkan password"
+                                required>
+
+
+                            <button
+                                class="btn btn-outline-secondary"
+                                type="button"
+                                onclick="togglePassword('password')">
+
+
+                                <i class="bi bi-eye"></i>
+
+
+                            </button>
+
+
+                        </div>
+
+
+                        @error('password')
+                            <div class="text-danger mt-1">
+                                {{ $message }}
+                            </div>
+                        @enderror
 
 
                     </div>
 
 
+                    <!-- Konfirmasi Password -->
+                    <div class="mb-3">
+
+
+                        <label class="form-label">
+                            Konfirmasi Password
+                        </label>
+
+
+                        <div class="input-group">
+
+
+                            <input
+                                type="password"
+                                id="password_confirmation"
+                                name="password_confirmation"
+                                class="form-control"
+                                placeholder="Ulangi password"
+                                required>
+
+
+                            <button
+                                class="btn btn-outline-secondary"
+                                type="button"
+                                onclick="togglePassword('password_confirmation')">
+
+
+                                <i class="bi bi-eye"></i>
+
+
+                            </button>
+
+
+                        </div>
+
+
+                    </div>
+
 
                     <!-- Role -->
                     <div class="mb-4">
 
+
                         <label class="form-label">
-
                             Role
-
                         </label>
 
 
-                        <select 
+                        <select
                             name="role"
-                            class="form-select">
+                            class="form-select @error('role') is-invalid @enderror">
 
 
-                            <option value="admin">
+                            <option value="admin"
+                                {{ old('role') == 'admin' ? 'selected' : '' }}>
+
                                 Admin
+
                             </option>
 
 
-                            <option value="cashier">
+                            <option value="cashier"
+                                {{ old('role') == 'cashier' ? 'selected' : '' }}>
+
                                 Kasir
+
                             </option>
 
 
                         </select>
 
 
-                    </div>
+                        @error('role')
+                            <div class="invalid-feedback">
+                                {{ $message }}
+                            </div>
+                        @enderror
 
+
+                    </div>
 
 
                     <!-- Button -->
@@ -146,7 +234,6 @@
 
 
                         </a>
-
 
 
                         <button class="btn btn-primary">
@@ -175,6 +262,28 @@
 
 
 </div>
+
+
+<script>
+
+
+function togglePassword(id)
+{
+    let input = document.getElementById(id);
+
+
+    if (input.type === "password")
+    {
+        input.type = "text";
+    }
+    else
+    {
+        input.type = "password";
+    }
+}
+
+
+</script>
 
 
 @endsection

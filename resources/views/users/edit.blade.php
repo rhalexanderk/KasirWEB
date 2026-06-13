@@ -18,10 +18,8 @@
 
                 <h4 class="mb-0">
 
-
                     <i class="bi bi-pencil-square"></i>
                     Edit User
-
 
                 </h4>
 
@@ -41,7 +39,6 @@
                     @method('PUT')
 
 
-
                     <!-- Nama -->
                     <div class="mb-3">
 
@@ -51,16 +48,15 @@
                         </label>
 
 
-                        <input 
+                        <input
                             type="text"
                             name="name"
-                            value="{{ $user->name }}"
+                            value="{{ old('name', $user->name) }}"
                             class="form-control"
                             required>
 
 
                     </div>
-
 
 
                     <!-- Email -->
@@ -72,16 +68,96 @@
                         </label>
 
 
-                        <input 
+                        <input
                             type="email"
                             name="email"
-                            value="{{ $user->email }}"
+                            value="{{ old('email', $user->email) }}"
                             class="form-control"
                             required>
 
 
                     </div>
 
+
+                    <!-- Password Baru -->
+                    <div class="mb-3">
+
+
+                        <label class="form-label">
+                            Password Baru
+                        </label>
+
+
+                        <div class="input-group">
+
+
+                            <input
+                                type="password"
+                                name="password"
+                                id="password"
+                                class="form-control"
+                                placeholder="Kosongkan jika tidak ingin mengganti password">
+
+
+                            <button
+                                type="button"
+                                class="btn btn-outline-secondary"
+                                onclick="togglePassword('password')">
+
+
+                                <i class="bi bi-eye"></i>
+
+
+                            </button>
+
+
+                        </div>
+
+
+                        <small class="text-muted">
+                            Password lama tetap digunakan jika field ini kosong.
+                        </small>
+
+
+                    </div>
+
+
+                    <!-- Konfirmasi Password -->
+                    <div class="mb-4">
+
+
+                        <label class="form-label">
+                            Konfirmasi Password Baru
+                        </label>
+
+
+                        <div class="input-group">
+
+
+                            <input
+                                type="password"
+                                name="password_confirmation"
+                                id="password_confirmation"
+                                class="form-control"
+                                placeholder="Ulangi password baru">
+
+
+                            <button
+                                type="button"
+                                class="btn btn-outline-secondary"
+                                onclick="togglePassword('password_confirmation')">
+
+
+                                <i class="bi bi-eye"></i>
+
+
+                            </button>
+
+
+                        </div>
+
+
+                    </div>
 
 
                     <!-- Role -->
@@ -93,12 +169,12 @@
                         </label>
 
 
-                        <select 
+                        <select
                             name="role"
                             class="form-select">
 
 
-                            <option 
+                            <option
                                 value="admin"
                                 {{ $user->role == 'admin' ? 'selected' : '' }}>
 
@@ -109,8 +185,7 @@
                             </option>
 
 
-
-                            <option 
+                            <option
                                 value="cashier"
                                 {{ $user->role == 'cashier' ? 'selected' : '' }}>
 
@@ -127,7 +202,6 @@
                     </div>
 
 
-
                     <!-- Button -->
                     <div class="d-flex justify-content-between">
 
@@ -141,7 +215,6 @@
 
 
                         </a>
-
 
 
                         <button class="btn btn-warning text-white">
@@ -170,6 +243,30 @@
 
 
 </div>
+
+
+<script>
+
+
+function togglePassword(id)
+{
+
+    let input = document.getElementById(id);
+
+
+    if (input.type === "password")
+    {
+        input.type = "text";
+    }
+    else
+    {
+        input.type = "password";
+    }
+
+}
+
+
+</script>
 
 
 @endsection
